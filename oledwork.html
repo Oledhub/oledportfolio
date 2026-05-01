@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Work — Elijah Oduyemi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/global.css" />
+  <style>
+    .page-hero {
+      padding: 10rem var(--gap) 4rem;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero::before {
+      content: 'WORK';
+      position: absolute;
+      right: var(--gap);
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(8rem, 20vw, 18rem);
+      font-weight: 800;
+      color: rgba(255,255,255,.025);
+      line-height: 1;
+      letter-spacing: -.05em;
+      pointer-events: none;
+    }
+
+    .page-hero .section-tag { margin-bottom: 1.5rem; }
+    .page-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 7vw, 6rem);
+      font-weight: 300;
+      line-height: 1;
+      color: var(--white);
+      letter-spacing: -.02em;
+    }
+    .page-title em { font-style: italic; color: rgba(255,255,255,.45); }
+
+    /* FILTER */
+    .filter-bar {
+      padding: 2rem var(--gap);
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+    }
+    .filter-btn {
+      font-family: 'DM Mono', monospace;
+      font-size: .68rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: none;
+      border: 1px solid var(--border);
+      padding: .5rem 1.25rem;
+      cursor: pointer;
+      transition: all .3s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      color: #000;
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+
+    /* WORK GRID */
+    .work-section {
+      padding: 3rem var(--gap) 6rem;
+    }
+
+    .all-projects {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      background: var(--border);
+    }
+
+    .work-item {
+      background: var(--bg);
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      display: block;
+      text-decoration: none;
+    }
+    .work-item.tall { aspect-ratio: 3/4; }
+
+    .work-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .7s cubic-bezier(.76,0,.24,1), filter .6s;
+      filter: brightness(.8) saturate(.85);
+    }
+    .work-item:hover img {
+      transform: scale(1.06);
+      filter: brightness(1) saturate(1.1);
+    }
+
+    .work-info {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,.9) 0%, rgba(0,0,0,.2) 40%, transparent 70%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.75rem;
+      opacity: 0;
+      transition: opacity .4s;
+    }
+    .work-item:hover .work-info { opacity: 1; }
+
+    .work-num {
+      position: absolute;
+      top: 1.25rem;
+      left: 1.5rem;
+      font-family: 'DM Mono', monospace;
+      font-size: .6rem;
+      letter-spacing: .15em;
+      color: rgba(255,255,255,.3);
+    }
+
+    .work-cat {
+      font-family: 'DM Mono', monospace;
+      font-size: .6rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: .5rem;
+    }
+    .work-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.3;
+    }
+    .work-behance {
+      margin-top: .75rem;
+      font-family: 'DM Mono', monospace;
+      font-size: .6rem;
+      letter-spacing: .1em;
+      color: rgba(255,255,255,.4);
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+    }
+
+    /* ALWAYS-VISIBLE on non-hover: subtle bottom label */
+    .work-label {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: .75rem 1.5rem;
+      background: linear-gradient(to top, rgba(0,0,0,.7), transparent);
+      transition: opacity .4s;
+    }
+    .work-item:hover .work-label { opacity: 0; }
+    .work-label-name {
+      font-family: 'Syne', sans-serif;
+      font-size: .8rem;
+      font-weight: 600;
+      color: rgba(255,255,255,.8);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* CTA */
+    .behance-cta {
+      margin: 4rem var(--gap) 0;
+      border: 1px solid var(--border);
+      padding: 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+    }
+    .behance-cta p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 300;
+      color: rgba(255,255,255,.6);
+      max-width: 480px;
+      line-height: 1.5;
+    }
+    .behance-cta p em { color: var(--white); font-style: italic; }
+    .btn-outline {
+      font-family: 'DM Mono', monospace;
+      font-size: .72rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--white);
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,.2);
+      padding: 1rem 2rem;
+      white-space: nowrap;
+      transition: all .4s;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-outline::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gold);
+      transform: translateX(-101%);
+      transition: transform .4s cubic-bezier(.76,0,.24,1);
+    }
+    .btn-outline:hover::before { transform: translateX(0); }
+    .btn-outline:hover { color: #000; border-color: var(--gold); }
+    .btn-outline span { position: relative; z-index: 1; }
+
+    /* SITE NAV for inner pages */
+    .site-nav { position: fixed; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem var(--gap);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4rem;
+    }
+    footer p {
+      font-family: 'DM Mono', monospace;
+      font-size: .65rem;
+      letter-spacing: .1em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    footer a { color: var(--gold); text-decoration: none; }
+    .footer-links { display: flex; gap: 2rem; }
+    .footer-links a {
+      font-family: 'DM Mono', monospace;
+      font-size: .65rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .3s;
+    }
+    .footer-links a:hover { color: var(--white); }
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <nav class="site-nav" id="siteNav">
+    <a href="../index.html" class="logo">OLED</a>
+    <nav>
+      <a href="work.html" class="active">Work</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </nav>
+
+  <div class="page-hero">
+    <p class="section-tag">— Selected Projects</p>
+    <h1 class="page-title">Work that <em>speaks</em></h1>
+  </div>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterWork(this, 'all')">All</button>
+    <button class="filter-btn" onclick="filterWork(this, 'brand')">Brand Identity</button>
+    <button class="filter-btn" onclick="filterWork(this, 'motion')">Motion</button>
+    <button class="filter-btn" onclick="filterWork(this, 'event')">Event Branding</button>
+    <button class="filter-btn" onclick="filterWork(this, 'ui')">UI / Product</button>
+  </div>
+
+  <section class="work-section">
+    <div class="all-projects" id="projectsGrid">
+
+      <a href="https://www.behance.net/gallery/244719337/FitPass-A-fitness-access-tracking-platform" target="_blank" class="work-item" data-cat="ui">
+        <img src="https://mir-s3-cdn-cf.behance.net/projects/808/a40ec8244719337.Y3JvcCwxMzgwLDEwODAsMjcwLDA.jpg" alt="FitPass" loading="lazy" />
+        <div class="work-label"><p class="work-label-name">FitPass</p></div>
+        <div class="work-info">
+          <span class="work-num">01</span>
+          <p class="work-cat">UI / Product Design</p>
+          <p class="work-name">FitPass — Fitness Access & Tracking Platform</p>
+          <p class="work-behance">View on Behance ↗</p>
+        </div>
+      </a>
+
+      <a href="https://www.behance.net/gallery/224792219/Flex-Finance-Rebrand" target="_blank" class="work-item" data-cat="brand">
+        <img src="https://mir-s3-cdn-cf.behance.net/projects/808/9aea0e224792219.Y3JvcCw4MDgsNjMyLDAsMA.jpg" alt="Flex Finance" loading="lazy" />
+        <div class="work-label"><p class="work-label-name">Flex Finance Rebrand</p></div>
+        <div class="work-info">
+          <span class="work-num">02</span>
+          <p class="work-cat">Brand Identity</p>
+          <p class="work-name">Flex Finance Rebrand</p>
+          <p class="work-behance">View on Behance ↗</p>
+        </div>
+      </a>
+
+      <a href="https://www.behance.net/gallery/226410009/Gen-Z-Fest-Branding" target="_blank" class="work-item" data-cat="event">
+        <img src="https://mir-s3-cdn-cf.behance.net/projects/808/a4015c226410009.Y3JvcCw5OTksNzgyLDAsMjA3.jpg" alt="Gen Z Fest Branding" loading="lazy" />
+        <div class="work-label"><p class="work-label-name">Gen Z Fest Branding</p></div>
+        <div class="work-info">
+          <span class="work-num">03</span>
+          <p class="work-cat">Event Branding</p>
+          <p class="work-name">Gen Z Fest Branding</p>
+          <p class="work-behance">View on Behance ↗</p>
+        </div>
+      </a>
+
+      <a href="https://www.behance.net/gallery/235022191/Aba-Digital-Mall-An-E-commerce-website" target="_blank" class="work-item" data-cat="ui">
+        <img src="https://mir-s3-cdn-cf.behance.net/projects/808/84d1dc235022191.Y3JvcCw5ODEsNzY4LDIxMyww.jpg" alt="Aba Digital Mall" loading="lazy" />
+        <div class="work-label"><p class="work-label-name">Aba Digital Mall</p></div>
+        <div class="work-info">
+          <span class="work-num">04</span>
+          <p class="work-cat">UI / E-commerce</p>
+          <p class="work-name">Aba Digital Mall — E-commerce Website</p>
+          <p class="work-behance">View on Behance ↗</p>
+        </div>
+      </a>
+
+      <a href="https://www.behance.net/gallery/234336253/Event-Branding-Summer-In-Gidi" target="_blank" class="work-item" data-cat="event">
+        <img src="https://mir-s3-cdn-cf.behance.net/projects/808/4a0b42234336253.Y3JvcCwxMDAyLDc4MywwLDIwOA.jpg" alt="Summer In Gidi" loading="lazy" />
+        <div class="work-label"><p class="work-label-name">Summer In Gidi</p></div>
+        <div class="work-info">
+          <span class="work-num">05</span>
+          <p class="work-cat">Event Branding</p>
+          <p class="work-name">Summer In Gidi</p>
+          <p class="work-behance">View on Behance ↗</p>
+        </div>
+      </a>
+
+      <a href="https://www.behance.net/gallery/241565967/Event-Branding-STP-20" target="_blank" class="work-item" data-cat="event">
+        <img src="https://mir-s3-cdn-cf.behance.net/projects/808/3515c1241565967.Y3JvcCw5OTksNzgyLDAsMjQy.jpg" alt="STP 2.0" loading="lazy" />
+        <div class="work-label"><p class="work-label-name">Event Branding: STP 2.0</p></div>
+        <div class="work-info">
+          <span class="work-num">06</span>
+          <p class="work-cat">Event Branding</p>
+          <p class="work-name">Event Branding: STP 2.0</p>
+          <p class="work-behance">View on Behance ↗</p>
+        </div>
+      </a>
+
+      <a href="https://www.behance.net/gallery/226581747/The-Banter-Room-Logo-rebrand-and-animation" target="_blank" class="work-item" data-cat="brand">
+        <img src="https://mir-s3-cdn-cf.behance.net/projects/808/cfdff0226581747.6830ac77b2f15.jpg" alt="The Banter Room" loading="lazy" />
+        <div class="work-label"><p class="work-label-name">The Banter Room Rebrand</p></div>
+        <div class="work-info">
+          <span class="work-num">07</span>
+          <p class="work-cat">Brand Identity / Motion</p>
+          <p class="work-name">The Banter Room — Logo Rebrand & Animation</p>
+          <p class="work-behance">View on Behance ↗</p>
+        </div>
+      </a>
+
+      <a href="https://www.behance.net/gallery/241543709/Prooval-launch-motion-design" target="_blank" class="work-item" data-cat="motion">
+        <img src="https://mir-s3-cdn-cf.behance.net/projects/808/175372241543709.695afae96d3c7.jpg" alt="Prooval Launch Motion" loading="lazy" />
+        <div class="work-label"><p class="work-label-name">Prooval Launch Motion</p></div>
+        <div class="work-info">
+          <span class="work-num">08</span>
+          <p class="work-cat">Motion Design</p>
+          <p class="work-name">Prooval Launch Motion Design</p>
+          <p class="work-behance">View on Behance ↗</p>
+        </div>
+      </a>
+
+      <a href="https://www.behance.net/gallery/242017663/Gen-Z-fest-50" target="_blank" class="work-item" data-cat="event">
+        <img src="https://mir-s3-cdn-cf.behance.net/projects/808/081dc4242017663.696681f2921cb.jpg" alt="Gen Z Fest 5.0" loading="lazy" />
+        <div class="work-label"><p class="work-label-name">Gen Z Fest 5.0</p></div>
+        <div class="work-info">
+          <span class="work-num">09</span>
+          <p class="work-cat">Event Branding</p>
+          <p class="work-name">Gen Z Fest 5.0</p>
+          <p class="work-behance">View on Behance ↗</p>
+        </div>
+      </a>
+
+      <a href="https://www.behance.net/gallery/238588415/Abeokuta-Founders-Meetup-motion-design" target="_blank" class="work-item" data-cat="motion">
+        <img src="https://mir-s3-cdn-cf.behance.net/projects/808/acd9f2238588415.695af3f3551aa.jpg" alt="Abeokuta Founders Meetup" loading="lazy" />
+        <div class="work-label"><p class="work-label-name">Abeokuta Founders Meetup</p></div>
+        <div class="work-info">
+          <span class="work-num">10</span>
+          <p class="work-cat">Motion Design</p>
+          <p class="work-name">Abeokuta Founders Meetup Motion</p>
+          <p class="work-behance">View on Behance ↗</p>
+        </div>
+      </a>
+
+      <a href="https://www.behance.net/gallery/241543281/Motion-design-(Summary)-for-Prooval" target="_blank" class="work-item" data-cat="motion">
+        <img src="https://mir-s3-cdn-cf.behance.net/projects/808/477fae241543281.695af68a4813d.jpg" alt="Motion design for Prooval" loading="lazy" />
+        <div class="work-label"><p class="work-label-name">Motion Design for Prooval</p></div>
+        <div class="work-info">
+          <span class="work-num">11</span>
+          <p class="work-cat">Motion Design</p>
+          <p class="work-name">Summary Motion Design for Prooval</p>
+          <p class="work-behance">View on Behance ↗</p>
+        </div>
+      </a>
+
+      <a href="https://www.behance.net/gallery/220036967/Hackthejobs-Motion-Reveal" target="_blank" class="work-item" data-cat="motion">
+        <img src="https://mir-s3-cdn-cf.behance.net/projects/808/d3bff5220036967.Y3JvcCw4MTAsNjMzLDAsMA.jpg" alt="Hackthejobs Motion" loading="lazy" />
+        <div class="work-label"><p class="work-label-name">Hackthejobs Motion Reveal</p></div>
+        <div class="work-info">
+          <span class="work-num">12</span>
+          <p class="work-cat">Motion Design</p>
+          <p class="work-name">Hackthejobs Motion Reveal</p>
+          <p class="work-behance">View on Behance ↗</p>
+        </div>
+      </a>
+
+    </div>
+
+    <div class="behance-cta">
+      <p>See <em>more projects</em> and the full creative process on my Behance profile.</p>
+      <a href="https://www.behance.net/odelijah0b62" target="_blank" class="btn-outline"><span>View Full Behance ↗</span></a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Elijah Oduyemi · <a href="mailto:theoledhub@gmail.com">theoledhub@gmail.com</a></p>
+    <div class="footer-links">
+      <a href="https://www.behance.net/odelijah0b62" target="_blank">Behance</a>
+      <a href="http://dribbble.com/oledhub" target="_blank">Dribbble</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </footer>
+
+  <script>
+    // Cursor
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx + 'px'; cursor.style.top = my + 'px'; });
+    function animRing() { rx += (mx - rx) * .12; ry += (my - ry) * .12; ring.style.left = rx + 'px'; ring.style.top = ry + 'px'; requestAnimationFrame(animRing); }
+    animRing();
+
+    // Nav scroll
+    const nav = document.getElementById('siteNav');
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60));
+
+    // Filter
+    function filterWork(btn, cat) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.work-item').forEach(item => {
+        const show = cat === 'all' || item.dataset.cat === cat;
+        item.style.opacity = show ? '1' : '0.2';
+        item.style.pointerEvents = show ? 'auto' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>

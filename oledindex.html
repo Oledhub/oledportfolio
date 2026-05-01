@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elijah Oduyemi — Brand & Motion Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css" />
+  <style>
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 var(--gap) calc(var(--gap) * 2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 30%, rgba(255,200,100,.06) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 80% at 10% 80%, rgba(180,120,255,.05) 0%, transparent 55%),
+        linear-gradient(170deg, #0a0a0a 0%, #111 50%, #0d0d0d 100%);
+      z-index: 0;
+    }
+
+    .hero-grain {
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero-line-v {
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, rgba(255,255,255,.06) 30%, rgba(255,255,255,.06) 70%, transparent);
+      z-index: 1;
+    }
+    .hero-line-v:nth-child(3) { left: calc(var(--gap)); }
+    .hero-line-v:nth-child(4) { right: calc(var(--gap)); }
+
+    .hero-eyebrow {
+      position: absolute;
+      top: var(--gap);
+      left: var(--gap);
+      right: var(--gap);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+    }
+
+    .hero-eyebrow .logo {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: .15em;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .hero-eyebrow nav {
+      display: flex;
+      gap: 2.5rem;
+    }
+
+    .hero-eyebrow nav a {
+      font-family: 'DM Mono', monospace;
+      font-size: .72rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .3s;
+    }
+    .hero-eyebrow nav a:hover { color: var(--white); }
+
+    .hero-content {
+      position: relative;
+      z-index: 5;
+      max-width: 1100px;
+    }
+
+    .hero-label {
+      font-family: 'DM Mono', monospace;
+      font-size: .7rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+    }
+    .hero-label::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(4rem, 10vw, 9rem);
+      font-weight: 300;
+      line-height: .95;
+      color: var(--white);
+      margin-bottom: .5rem;
+      letter-spacing: -.02em;
+    }
+    .hero-name em {
+      font-style: italic;
+      color: rgba(255,255,255,.55);
+    }
+
+    .hero-tagline {
+      font-family: 'DM Mono', monospace;
+      font-size: .8rem;
+      letter-spacing: .1em;
+      color: var(--muted);
+      margin-top: 2rem;
+      max-width: 480px;
+      line-height: 1.8;
+    }
+
+    .hero-bottom {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-top: 4rem;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      font-family: 'DM Mono', monospace;
+      font-size: .75rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--white);
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,.15);
+      padding: 1rem 2rem;
+      transition: all .4s;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gold);
+      transform: translateX(-101%);
+      transition: transform .4s cubic-bezier(.76,0,.24,1);
+    }
+    .hero-cta:hover::before { transform: translateX(0); }
+    .hero-cta:hover { color: #000; border-color: var(--gold); }
+    .hero-cta span { position: relative; z-index: 1; }
+    .hero-cta .arrow { position: relative; z-index: 1; }
+
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+    }
+
+    .stat {
+      text-align: right;
+    }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1;
+    }
+    .stat-label {
+      font-family: 'DM Mono', monospace;
+      font-size: .6rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: .3rem;
+    }
+
+    /* ── TICKER ── */
+    .ticker {
+      background: var(--gold);
+      overflow: hidden;
+      padding: .6rem 0;
+      position: relative;
+    }
+    .ticker-track {
+      display: flex;
+      gap: 0;
+      animation: ticker 30s linear infinite;
+      width: max-content;
+    }
+    .ticker-track span {
+      font-family: 'DM Mono', monospace;
+      font-size: .65rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: #000;
+      white-space: nowrap;
+      padding: 0 2rem;
+    }
+    .ticker-sep {
+      color: rgba(0,0,0,.3) !important;
+    }
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ── INTRO SECTION ── */
+    .intro {
+      padding: calc(var(--gap) * 4) var(--gap);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+      border-top: 1px solid var(--border);
+    }
+
+    .intro-left .section-tag {
+      margin-bottom: 2rem;
+    }
+
+    .intro-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--white);
+      letter-spacing: -.02em;
+    }
+    .intro-heading em {
+      font-style: italic;
+      color: rgba(255,255,255,.45);
+    }
+
+    .intro-right {
+      padding-top: 5rem;
+    }
+
+    .intro-body {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 300;
+      line-height: 1.75;
+      color: rgba(255,255,255,.65);
+      margin-bottom: 2.5rem;
+    }
+
+    .services-list {
+      list-style: none;
+      border-top: 1px solid var(--border);
+    }
+    .services-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
+      font-family: 'DM Mono', monospace;
+      font-size: .75rem;
+      letter-spacing: .08em;
+      color: var(--muted);
+      transition: color .3s;
+      cursor: default;
+    }
+    .services-list li:hover { color: var(--white); }
+    .services-list li span { color: var(--gold); font-size: .6rem; }
+
+    /* ── WORK PREVIEW ── */
+    .work-preview {
+      padding: 0 var(--gap) calc(var(--gap) * 4);
+    }
+    .work-preview-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .work-preview-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 300;
+      color: var(--white);
+    }
+    .see-all {
+      font-family: 'DM Mono', monospace;
+      font-size: .7rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      transition: color .3s;
+    }
+    .see-all:hover { color: var(--gold); }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.5rem;
+    }
+
+    .proj-card {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      background: #111;
+    }
+    .proj-card:nth-child(1) { grid-column: span 7; grid-row: span 2; }
+    .proj-card:nth-child(2) { grid-column: span 5; }
+    .proj-card:nth-child(3) { grid-column: span 5; }
+    .proj-card:nth-child(4) { grid-column: span 4; }
+    .proj-card:nth-child(5) { grid-column: span 4; }
+    .proj-card:nth-child(6) { grid-column: span 4; }
+
+    .proj-img {
+      width: 100%;
+      aspect-ratio: 16/10;
+      object-fit: cover;
+      display: block;
+      transition: transform .7s cubic-bezier(.76,0,.24,1), filter .7s;
+      filter: brightness(.85) saturate(.9);
+    }
+    .proj-card:nth-child(1) .proj-img { aspect-ratio: 4/5; }
+
+    .proj-card:hover .proj-img {
+      transform: scale(1.04);
+      filter: brightness(1) saturate(1.1);
+    }
+
+    .proj-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,.85) 0%, transparent 50%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.5rem;
+      transform: translateY(6px);
+      transition: transform .4s;
+    }
+    .proj-card:hover .proj-overlay { transform: translateY(0); }
+
+    .proj-cat {
+      font-family: 'DM Mono', monospace;
+      font-size: .6rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: .4rem;
+    }
+    .proj-title {
+      font-family: 'Syne', sans-serif;
+      font-size: .95rem;
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.3;
+    }
+
+    .proj-link-icon {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(255,255,255,.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity .3s;
+      background: rgba(0,0,0,.4);
+      backdrop-filter: blur(4px);
+      text-decoration: none;
+    }
+    .proj-card:hover .proj-link-icon { opacity: 1; }
+    .proj-link-icon svg { width: 14px; height: 14px; }
+
+    /* ── FOOTER STRIP ── */
+    .home-footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem var(--gap);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .home-footer p {
+      font-family: 'DM Mono', monospace;
+      font-size: .65rem;
+      letter-spacing: .1em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .home-footer a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+    }
+    .footer-links a {
+      font-family: 'DM Mono', monospace;
+      font-size: .65rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .3s;
+    }
+    .footer-links a:hover { color: var(--white); }
+
+    /* ── ANIMATIONS ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp .8s ease forwards;
+    }
+    .fade-up:nth-child(2) { animation-delay: .15s; }
+    .fade-up:nth-child(3) { animation-delay: .3s; }
+    .fade-up:nth-child(4) { animation-delay: .45s; }
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grain"></div>
+    <div class="hero-line-v"></div>
+    <div class="hero-line-v"></div>
+
+    <header class="hero-eyebrow">
+      <a href="index.html" class="logo">OLED</a>
+      <nav>
+        <a href="work.html">Work</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <div class="hero-content fade-up">
+      <p class="hero-label">Brand & Motion Designer · Lagos, NG</p>
+      <h1 class="hero-name">
+        Elijah<br>
+        <em>Oduyemi</em>
+      </h1>
+      <p class="hero-tagline">
+        Crafting visual identities and motion that elevate brands —<br>
+        from concept to captivating execution.
+      </p>
+    </div>
+
+    <div class="hero-bottom fade-up">
+      <a href="work.html" class="hero-cta">
+        <span>View Selected Work</span>
+        <span class="arrow">↗</span>
+      </a>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num">3+</div>
+          <div class="stat-label">Years</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">65</div>
+          <div class="stat-label">Appreciations</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">1K+</div>
+          <div class="stat-label">Project Views</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-track">
+      <span>Brand Identity</span><span class="ticker-sep">·</span>
+      <span>Motion Design</span><span class="ticker-sep">·</span>
+      <span>Creative Strategy</span><span class="ticker-sep">·</span>
+      <span>Visual Identity</span><span class="ticker-sep">·</span>
+      <span>Event Branding</span><span class="ticker-sep">·</span>
+      <span>Snapchat AR Lenses</span><span class="ticker-sep">·</span>
+      <span>Photography</span><span class="ticker-sep">·</span>
+      <span>Brand Identity</span><span class="ticker-sep">·</span>
+      <span>Motion Design</span><span class="ticker-sep">·</span>
+      <span>Creative Strategy</span><span class="ticker-sep">·</span>
+      <span>Visual Identity</span><span class="ticker-sep">·</span>
+      <span>Event Branding</span><span class="ticker-sep">·</span>
+      <span>Snapchat AR Lenses</span><span class="ticker-sep">·</span>
+      <span>Photography</span><span class="ticker-sep">·</span>
+    </div>
+  </div>
+
+  <!-- INTRO -->
+  <section class="intro">
+    <div class="intro-left">
+      <p class="section-tag">— About</p>
+      <h2 class="intro-heading">
+        Design that<br>
+        <em>moves</em> people.<br>
+        Literally.
+      </h2>
+    </div>
+    <div class="intro-right">
+      <p class="intro-body">
+        I'm a brand designer, motion designer, and creative strategist with a passion for crafting visual identities that leave a lasting impact. With 3+ years of experience in branding, I specialize in turning ideas into compelling visuals that elevate brands and drive engagement.
+      </p>
+      <ul class="services-list">
+        <li>Brand Identity Design <span>01</span></li>
+        <li>Motion Graphics & Animation <span>02</span></li>
+        <li>Creative Strategy <span>03</span></li>
+        <li>Event Branding <span>04</span></li>
+        <li>Snapchat AR Lens Creation <span>05</span></li>
+        <li>Portrait & Corporate Photography <span>06</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- WORK PREVIEW -->
+  <section class="work-preview">
+    <div class="work-preview-header">
+      <h2>Selected Work</h2>
+      <a href="work.html" class="see-all">All Projects ↗</a>
+    </div>
+
+    <div class="projects-grid">
+
+      <!-- FitPass — hero card -->
+      <div class="proj-card">
+        <img class="proj-img" src="https://mir-s3-cdn-cf.behance.net/projects/808/a40ec8244719337.Y3JvcCwxMzgwLDEwODAsMjcwLDA.jpg" alt="FitPass" loading="lazy" />
+        <div class="proj-overlay">
+          <p class="proj-cat">UI / Product Design</p>
+          <p class="proj-title">FitPass — Fitness Access & Tracking Platform</p>
+        </div>
+        <a href="https://www.behance.net/gallery/244719337/FitPass-A-fitness-access-tracking-platform" target="_blank" class="proj-link-icon">
+          <svg fill="none" stroke="white" stroke-width="1.5" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+        </a>
+      </div>
+
+      <!-- Flex Finance -->
+      <div class="proj-card">
+        <img class="proj-img" src="https://mir-s3-cdn-cf.behance.net/projects/808/9aea0e224792219.Y3JvcCw4MDgsNjMyLDAsMA.jpg" alt="Flex Finance Rebrand" loading="lazy" />
+        <div class="proj-overlay">
+          <p class="proj-cat">Brand Identity</p>
+          <p class="proj-title">Flex Finance Rebrand</p>
+        </div>
+        <a href="https://www.behance.net/gallery/224792219/Flex-Finance-Rebrand" target="_blank" class="proj-link-icon">
+          <svg fill="none" stroke="white" stroke-width="1.5" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+        </a>
+      </div>
+
+      <!-- Aba Digital Mall -->
+      <div class="proj-card">
+        <img class="proj-img" src="https://mir-s3-cdn-cf.behance.net/projects/808/84d1dc235022191.Y3JvcCw5ODEsNzY4LDIxMyww.jpg" alt="Aba Digital Mall" loading="lazy" />
+        <div class="proj-overlay">
+          <p class="proj-cat">UI / E-commerce</p>
+          <p class="proj-title">Aba Digital Mall — E-commerce Website</p>
+        </div>
+        <a href="https://www.behance.net/gallery/235022191/Aba-Digital-Mall-An-E-commerce-website" target="_blank" class="proj-link-icon">
+          <svg fill="none" stroke="white" stroke-width="1.5" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+        </a>
+      </div>
+
+      <!-- Gen Z Fest -->
+      <div class="proj-card">
+        <img class="proj-img" src="https://mir-s3-cdn-cf.behance.net/projects/808/a4015c226410009.Y3JvcCw5OTksNzgyLDAsMjA3.jpg" alt="Gen Z Fest Branding" loading="lazy" />
+        <div class="proj-overlay">
+          <p class="proj-cat">Event Branding</p>
+          <p class="proj-title">Gen Z Fest Branding</p>
+        </div>
+        <a href="https://www.behance.net/gallery/226410009/Gen-Z-Fest-Branding" target="_blank" class="proj-link-icon">
+          <svg fill="none" stroke="white" stroke-width="1.5" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+        </a>
+      </div>
+
+      <!-- Summer In Gidi -->
+      <div class="proj-card">
+        <img class="proj-img" src="https://mir-s3-cdn-cf.behance.net/projects/808/4a0b42234336253.Y3JvcCwxMDAyLDc4MywwLDIwOA.jpg" alt="Summer In Gidi" loading="lazy" />
+        <div class="proj-overlay">
+          <p class="proj-cat">Event Branding</p>
+          <p class="proj-title">Summer In Gidi</p>
+        </div>
+        <a href="https://www.behance.net/gallery/234336253/Event-Branding-Summer-In-Gidi" target="_blank" class="proj-link-icon">
+          <svg fill="none" stroke="white" stroke-width="1.5" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+        </a>
+      </div>
+
+      <!-- STP 2.0 -->
+      <div class="proj-card">
+        <img class="proj-img" src="https://mir-s3-cdn-cf.behance.net/projects/808/3515c1241565967.Y3JvcCw5OTksNzgyLDAsMjQy.jpg" alt="STP 2.0" loading="lazy" />
+        <div class="proj-overlay">
+          <p class="proj-cat">Event Branding</p>
+          <p class="proj-title">Event Branding: STP 2.0</p>
+        </div>
+        <a href="https://www.behance.net/gallery/241565967/Event-Branding-STP-20" target="_blank" class="proj-link-icon">
+          <svg fill="none" stroke="white" stroke-width="1.5" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="home-footer">
+    <p>© 2026 Elijah Oduyemi · <a href="mailto:theoledhub@gmail.com">theoledhub@gmail.com</a></p>
+    <div class="footer-links">
+      <a href="https://www.behance.net/odelijah0b62" target="_blank">Behance</a>
+      <a href="http://dribbble.com/oledhub" target="_blank">Dribbble</a>
+      <a href="work.html">Work</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </footer>
+
+</body>
+</html>
